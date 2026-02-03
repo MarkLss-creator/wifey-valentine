@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: url('Background.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dark overlay */
+.container {
+  background: rgba(0,0,0,0.45);
+  padding: 35px 45px;
+  border-radius: 25px;
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+.container img {
+  width: 140px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 34px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+  margin-right: 15px;
+}
+
+#noBtn {
+  background: white;
+  color: #333;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+#message {
+  display: none;
+  font-size: 1.6rem;
+  margin-top: 20px;
+}
+
+#message img {
+  width: 160px;
+  margin-top: 15px;
+}
+
+/* 🌸 Carnation falling */
+.carnation {
+  position: absolute;
+  top: -40px;
+  font-size: 24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* 💖 Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: floatUp 3s ease-out forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-120vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* 🎆 Firework */
+.firework {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio autoplay loop>
+  <source src="your-guardian-angel.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <img id="topGif" src="valentine.gif">
+
+  <h1>Will you be my Valentine Wifey? 💍</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <div id="message">
+    💕 I know you will say YES 💕<br>
+    Let’s meet on <b>15th, 10:00 AM</b> ❤️⏰<br>
+    <img src="valentine 2.gif">
+  </div>
+</div>
+
+<script>
+/* 🌸 Carnation rain */
+setInterval(() => {
+  const flower = document.createElement('div');
+  flower.className = 'carnation';
+  flower.innerHTML = '🌸';
+  flower.style.left = Math.random()*100 + 'vw';
+  flower.style.fontSize = (18 + Math.random()*15) + 'px';
+  flower.style.animationDuration = (3 + Math.random()*4) + 's';
+  document.body.appendChild(flower);
+  setTimeout(() => flower.remove(), 7000);
+}, 300);
+
+/* 😈 No button shrink */
+let scale = 1;
+noBtn.onclick = () => {
+  scale -= 0.15;
+  noBtn.style.transform = `scale(${scale})`;
+  if(scale <= 0.3) noBtn.style.display = 'none';
+};
+
+/* 💖 YES CLICK MAGIC */
+yesBtn.onclick = () => {
+  document.querySelector('.buttons').style.display = 'none';
+  document.getElementById('message').style.display = 'block';
+  document.getElementById('topGif').src = 'valentine 2.gif';
+
+  fireworks();
+  heartExplosion();
+
+  /* 💌 Secret message after few seconds */
+  setTimeout(() => {
+    const msg = document.createElement('h1');
+    msg.innerHTML = '💖 I LOVE YOU WIFEY 💖';
+    msg.style.marginTop = '25px';
+    msg.style.color = '#ffb3c6';
+    document.querySelector('.container').appendChild(msg);
+    heartExplosion();
+  }, 3500);
+};
+
+/* 🎆 Fireworks */
+function fireworks() {
+  for(let i=0;i<30;i++){
+    const f = document.createElement('div');
+    f.className = 'firework';
+    f.style.background = 'hsl('+Math.random()*360+'deg,100%,70%)';
+    f.style.left = '50%';
+    f.style.top = '50%';
+    f.style.setProperty('--x',(Math.random()*400-200)+'px');
+    f.style.setProperty('--y',(Math.random()*400-200)+'px');
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+
+/* 💕 Hearts explosion */
+function heartExplosion(){
+  for(let i=0;i<20;i++){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.innerHTML = '❤️';
+    h.style.left = Math.random()*100+'vw';
+    h.style.bottom = '0px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
